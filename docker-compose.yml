@@ -1,0 +1,16 @@
+services:
+  server:
+    build: ./server
+    ports:
+      - "8080:8080"
+    environment:
+      - EPICS_CA_AUTO_ADDR_LIST=YES
+      - EPICS_PVA_AUTO_ADDR_LIST=YES
+
+  client:
+    build: ./client
+    depends_on:
+      - server
+    #environment:
+      #- SERVER_URL=http://server:8080
+     # No ports needed for client because it's a test runner
